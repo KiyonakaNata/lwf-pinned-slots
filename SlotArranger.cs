@@ -126,6 +126,24 @@ namespace LwfPinnedSlots
             }
         }
 
+        /// <summary>
+        /// セル c の品目が、次の並べ直しで別のセルへ動かされるか。ArrangeCore の 1 周目と同じ判定。
+        /// 本体は入れた先のセルを先に跳ねさせるので、動かされる側の演出を止めるのに使う。
+        /// </summary>
+        internal static bool WillMove(InventoryDB db, int c)
+        {
+            int cellCount = db.cellIDEnd + 1;
+            if (c < 0 || c >= cellCount) { return false; }
+            string id = db.ItemID(c);
+            if (db.ItemCount(c) <= 0 || id == NoneId) { return false; }
+            string[] owner = new string[cellCount];
+            Dictionary<string, int> home = new Dictionary<string, int>();
+            ReadPins(cellCount, owner, home);
+            int h;
+            if (home.TryGetValue(id, out h)) { return h != c; }
+            return owner[c] != null && FindFreeCell(db, owner, cellCount) >= 0;
+        }
+
         private static void ReadPins(int cellCount, string[] owner, Dictionary<string, int> home)
         {
             int n = Math.Min(PinnedSlotsPlugin.SlotCount, cellCount);

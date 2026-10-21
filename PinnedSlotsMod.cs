@@ -12,13 +12,14 @@
 // -- 何をするか ---------------------------------------------------------
 // cfg の [2. Slots] で「Slot n = 品目ID」を決めておく。
 //   ・入庫のたびに（DepositInternal の後ろで）並べ直す
+//       注文・依頼看板・公衆電話の報酬は 0.29.0 から別の道（EconomyExchange.TryExecute）なので、そこでも
 //       - 固定した品目が席以外のセルに居たら席へ動かす（席が埋まっていれば入れ替え）
 //       - 固定していない品目が予約席に居たら、空いている自由席へ動かす
 //   ・出庫では並べ直さない。設置のドラッグ中に手持ちのセルが動くと
 //     本体が RefreshCursorState → OnHoldCancel で操作を切るため。
 //   ・cfg を変えた瞬間（ConfigurationManager）と、F6 で読み直した直後にも並べ直す。
 //
-// 通常プレイで欄に入る品目は 10 種（触媒 9＋杖）なので、11 席に全部固定できる。
+// 通常プレイで欄に入る品目は 11 種（触媒 10＋杖）なので、11 席に全部固定できる。
 // 固定しない品目は本体どおり自由席に詰まる。
 //
 // -- 書き方の制約 -------------------------------------------------------
@@ -39,7 +40,7 @@ namespace LwfPinnedSlots
     {
         internal const string PluginGuid = "kiyonakanata.lwfpinnedslots";
         internal const string PluginName = "LWF Pinned Slots";
-        internal const string PluginVersion = "1.0.1";
+        internal const string PluginVersion = "1.0.2";
 
         // 本体のセル数（LWFParamLimits.INVENTORY_CELL_COUNT）。実際の数は DB から読むので、
         // ここは cfg の項目数を決めるだけ
@@ -58,8 +59,10 @@ namespace LwfPinnedSlots
 
         // 所持品欄に入る品目。先頭の "" は「固定しない」。
         // items.csv の item_type 2 と 3 は 13 種あるが、通常プレイで欄に入らないものは外す（2026-09-14）:
-        //   Summon-Caretaker / Summon-Farmer … 未実装の支援者（ベルゼブブ / アスモデウス）の触媒
-        //   Summon-TransporterExit          … レイヴンの荷下ろし地点設定で置くだけで、欄には入らない
+        //   Summon-Caretaker       … 未実装の支援者（ベルゼブブ）の触媒
+        //   Summon-TransporterExit … レイヴンの荷下ろし地点設定で置くだけで、欄には入らない
+        // Summon-Farmer（アスモデウスの農耕アルラウネ）は 2026-10-26 の実装予告を受けて足した（2026-10-21）。
+        // これで 11 種＝11 席。ベルゼブブが来たら席より品目が多くなる
         // 候補に無い値は AcceptableValueList が "" に丸めるので、古い cfg に残っていても害はない
         internal static readonly string[] ItemIds = new string[]
         {
@@ -73,7 +76,8 @@ namespace LwfPinnedSlots
             "Summon-Transporter",
             "Summon-Crafter",
             "Summon-Smelter",
-            "Summon-Summoner"
+            "Summon-Summoner",
+            "Summon-Farmer"
         };
 
         // 本体は 0.29.1 から、起動中に例外が出るとゲームごと起動を止める（エラー画面）。
@@ -164,6 +168,29 @@ namespace LwfPinnedSlots
             // 工房や宝箱などの InventoryDB も同じ Depositor を使うので、プレイヤーの物か確かめる
             if (inv == null || !object.ReferenceEquals(inv.GetDepositor(), __instance)) { return; }
             SlotArranger.Arrange(inv);
+        }
+    }
+
+    /// <summary>
+    /// 注文・依頼看板・公衆電話の報酬も並べ直す。0.29.0 からこれらは DepositInternal を通らず、
+    /// InventoryExchangePlan が「同じ品目 → 先頭の空き」でセルに直接書く。
+    /// 何もしないと、空の予約席に固定していない品目が入ったままになる（0.29.3 で報告）。
+    /// 通知は using の中で溜めて出し切ってから返るので、その後ろで並べ直す。
+    /// </summary>
+    [HarmonyPatch]
+    internal static class EconomyExchangePatch
+    {
+        private static System.Reflection.MethodBase TargetMethod()
+        {
+            // 本体の internal static class なので型を名前で引く。無ければ起動保護が MOD ごと止める
+            System.Reflection.MethodBase m = AccessTools.Method("Items.EconomyExchange:TryExecute");
+            if (m == null) { throw new Exception("Items.EconomyExchange.TryExecute not found"); }
+            return m;
+        }
+
+        private static void Postfix()
+        {
+            SlotArranger.ArrangePlayerInventory();
         }
     }
 }

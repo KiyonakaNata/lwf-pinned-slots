@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2026-10-21
+
+- Tested on game v0.29.3
+- Fixed: summonables received from Orders, Request Signs and the Public Telephone stayed in empty pinned slots
+- Fixed: when an item moved to another slot, the slot it first landed in also bounced
+
 ## 1.0.1 — 2026-10-08
 
 - Checked on game v0.29.1 (1.0.0 also works)

@@ -93,6 +93,35 @@ namespace LwfPinnedSlots
         }
     }
 
+    /// <summary>
+    /// 入庫の跳ねる演出を、並べ直しで動かされる品目のセルでは出さない。
+    /// 本体は入れたセルの番号を通知した時点で跳ねさせ（InventoryWindow.SubscribeAnimation）、
+    /// 並べ直しはその後なので、何もしないと入るはずだった空き席と移した先の両方が跳ねる。
+    /// 移した先は SlotArranger.Notify が跳ねさせる。
+    /// </summary>
+    [HarmonyPatch(typeof(PlayerInventoryCellComponents), "PlayItemAddAnimation")]
+    internal static class ItemAddAnimationPatch
+    {
+        private static bool Prefix(PlayerInventoryCellComponents __instance)
+        {
+            try
+            {
+                if (!PinnedSlotsPlugin.Enabled.Value) { return true; }
+                InventoryManager inv = InventoryManager.playerInventory;
+                if (inv == null || inv.GetWindow() == null) { return true; }
+                List<CellComponents> cells = inv.GetWindow().GetCellComponentsList();
+                int index = (cells == null) ? -1 : cells.IndexOf(__instance);
+                if (index < 0) { return true; }
+                return !SlotArranger.WillMove(inv.GetDB(), index);
+            }
+            catch (Exception e)
+            {
+                PinnedSlotsPlugin.Log.LogError("[view] " + e);
+                return true;
+            }
+        }
+    }
+
     /// <summary>本体がセルを描いた直後に、席の情報を重ねる。</summary>
     [HarmonyPatch(typeof(InventoryViewSynchronizer), "Sync",
         new Type[] { typeof(CellComponents), typeof(string), typeof(int) })]

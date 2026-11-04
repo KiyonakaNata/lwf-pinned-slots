@@ -2,42 +2,36 @@
 
 # LWF Pinned Slots
 
-Pins item icons to fixed places in the inventory of **Lazy Witch's Factory**
+Shows what belongs in each fixed hotbar slot and swaps them by drag-and-drop in **Lazy Witch's Factory**
 
 ![LWF Pinned Slots](img/icon.png)
 
 **[Download the latest release](https://github.com/KiyonakaNata/lwf-pinned-slots/releases/latest)** / **[Thunderstore](https://thunderstore.io/c/lazy-witchs-factory/p/KiyonakaNata/LwfPinnedSlots/)** (easy install with a mod manager)
 
+> **Since 2.0** (game ver0.31 or later)
+> - The game keeps the positions (Settings > General > Inventory Hotbar Sorting > **Fixed Positions**)
+> - This mod works only in "Fixed Positions". It adds the two things below
+> - 1.x misaligns the icons with the keys on ver0.31. Update to 2.0
+
 ---
 
 ## Features
 
-### Pin item icons in place
+### Empty slots
 
-![Pin item icons in place](img/pin-keep.webp)
+![Empty slots](img/pin-keep.webp)
 
-Pins the position of icons in the inventory
-
-- A pinned slot shows a marker
-- At zero stock the slot shows a dimmed icon and `0`
-
-### Pin / unpin
-
-![Pin and unpin](img/pin-toggle.webp)
-
-R-Click a slot
-
-| Slot | Result |
-|---|---|
-| Unpinned | Pins the item |
-| Pinned | Unpins |
+- A dimmed icon of the item and `0`
+- `1` at one item
 
 ### Swap
 
-Drag a slot and drop it on another slot
+- Drag a slot onto another slot → the fixed positions swap
+- Dropping in "Pack Left" switches to Fixed Positions with that order
 
-- The item and the pin move together
-- An item in the target slot swaps places
+### From 1.x
+
+- Slots pinned in the 1.x config are copied into the game's fixed positions on first start (not if you already changed the game's sorting)
 
 ---
 
@@ -52,7 +46,7 @@ Drag a slot and drop it on another slot
 
 2. Run the game once and quit, so that `BepInEx/plugins` is created
 3. Put `LwfPinnedSlots.dll` from this mod's zip into **`BepInEx/plugins/`**
-4. Start the game, R-Click a slot in the inventory and confirm the marker appears
+4. Start the game and set Settings > General > Inventory Hotbar Sorting > Sorting Method to **Fixed Positions**
 
 ## Uninstall
 
@@ -72,7 +66,7 @@ Drag a slot and drop it on another slot
 
 `BepInEx/config/kiyonakanata.lwfpinnedslots.cfg` (created after running the game once)
 
-Change pins with R-Click and drag-and-drop in game, not in this file
+The slot order is a game setting, not in this file
 
 **[1. General]**
 
@@ -80,14 +74,12 @@ Change pins with R-Click and drag-and-drop in game, not in this file
 |---|---|---|
 | Enabled | `true` | |
 
-**[3. View]** — No change needed. Only for the look of the marker and numbers
+**[3. View]**
 
 | Entry | Default | Values |
 |---|---|---|
 | Show 0 and 1 on pinned slots | `true` | |
 | Empty pinned slot icon brightness (%) | `35` | 0–100 |
-| Pin marker size | `14` | 2–64 |
-| Pin marker color | `#FFFFFF` | `#RRGGBB` |
 
 ---
 
@@ -95,7 +87,7 @@ Change pins with R-Click and drag-and-drop in game, not in this file
 
 | | |
 |---|---|
-| Lazy Witch's Factory | Tested on **ver 0.29.3** |
+| Lazy Witch's Factory | Tested on **ver 0.31.1** (0.31.0 or later) |
 | BepInEx | Tested on **5.4.23.5** (any 5.4.x should work) |
 
 If a game update breaks this mod, that is the end of its life — remove it.
@@ -104,10 +96,10 @@ If a game update breaks this mod, that is the end of its life — remove it.
 
 Check `BepInEx/LogOutput.log` first
 
-| Log | State |
+| Symptom | State |
 |---|---|
 | No `[boot] LWF Pinned Slots ...` line | **Not loaded** — check where the DLL is |
-| Fewer than `patches=2` | **Inactive** — game version mismatch |
+| No dimmed icons | The game's sorting is **Pack Left**. Switch to Fixed Positions |
 
 **Bug reports** should include
 

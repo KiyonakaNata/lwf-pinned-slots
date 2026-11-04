@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.0 — 2026-11-04
+
+- Rebuilt for game v0.31.0, which added its own hotbar sorting (Settings > General > Inventory Hotbar Sorting > Fixed Positions). The game now keeps the positions
+- Fixes 1.0.2 on v0.31.0: the hotbar icons did not match the shortcut keys and the selected slot
+- Added: a dimmed icon and `0` (or `1`) on empty fixed slots
+- Added: drag a slot onto another slot to swap the fixed positions. Dropping in "Pack Left" mode switches to "Fixed Positions" with the order you see
+- Removed: R-Click pin/unpin and the pin marker (every slot is fixed in that mode)
+- On first start, slots pinned in the 1.x config are copied into the game's fixed positions, then removed from the config
+
 ## 1.0.2 — 2026-10-21
 
 - Tested on game v0.29.3

@@ -1,6 +1,9 @@
 LWF Pinned Slots
-Lazy Witch's Factory の所持品欄のアイコンの場所を固定する MOD
-Pins item icons to fixed places in the inventory of Lazy Witch's Factory
+Lazy Witch's Factory の所持品欄の固定位置を見やすく、ドラッグで入れ替える MOD
+Shows what belongs in each fixed hotbar slot of Lazy Witch's Factory and swaps them by drag-and-drop
+
+ver0.31 以降。本体の設定 → 一般 → 所持品ホットバー整列 が「固定位置」のときだけ働く
+Game ver0.31 or later. Works only in Settings > General > Inventory Hotbar Sorting > "Fixed Positions"
 
 ────────────────────────────────
 入れかた
@@ -16,7 +19,7 @@ Pins item icons to fixed places in the inventory of Lazy Witch's Factory
 
 3. LwfPinnedSlots.dll を BepInEx/plugins/ に入れる
 
-4. ゲームを起動する。所持品欄のセルを右クリックすると印が付く
+4. ゲームを起動し、設定 → 一般 → 所持品ホットバー整列 → 整列方法 を「固定位置」にする
 
 MOD管理ソフトを使うなら Thunderstore から
 
@@ -26,8 +29,8 @@ MOD管理ソフトを使うなら Thunderstore から
 使いかた
 ────────────────────────────────
 
-セルを右クリック → その場所に固定。もう一度で解除
-セルをドラッグして別のセルに落とす → 入れ替え
+在庫 0 の枠 → その品目の薄いアイコンと「0」（1 個なら「1」）
+枠をドラッグして別の枠へ → 固定位置を入れ替え
 
 ────────────────────────────────
 消しかた
@@ -38,7 +41,7 @@ BepInEx/plugins/LwfPinnedSlots.dll を消す
 
 ────────────────────────────────
 
-Lazy Witch's Factory ver 0.27.0 / BepInEx 5.4.23.5 で確認
+Lazy Witch's Factory ver 0.31.1 / BepInEx 5.4.23.5 で確認
 非公式のMOD、公式のサポート対象外
 
 説明と画面は GitHub
@@ -60,7 +63,7 @@ Install
 
 3. Put LwfPinnedSlots.dll into BepInEx/plugins/
 
-4. Start the game. R-Click a slot in the inventory and a marker appears
+4. Start the game and set Settings > General > Inventory Hotbar Sorting to "Fixed Positions"
 
 With a mod manager, install from Thunderstore
 
@@ -68,15 +71,15 @@ With a mod manager, install from Thunderstore
 
 Use
 
-R-Click a slot to pin the item in it. R-Click again to unpin.
-Drag a slot onto another slot to swap.
+Empty slot → a dimmed icon of its item and "0" ("1" at one item)
+Drag a slot onto another slot → the fixed positions swap
 
 Remove
 
 Delete BepInEx/plugins/LwfPinnedSlots.dll
 Delete BepInEx/config/kiyonakanata.lwfpinnedslots.cfg to drop the settings
 
-Tested with Lazy Witch's Factory ver 0.27.0 / BepInEx 5.4.23.5
+Tested with Lazy Witch's Factory ver 0.31.1 / BepInEx 5.4.23.5
 Unofficial mod, not supported by the developer
 
      https://github.com/KiyonakaNata/lwf-pinned-slots

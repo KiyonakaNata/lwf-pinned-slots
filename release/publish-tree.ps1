@@ -2,7 +2,7 @@
 #
 #   powershell -ExecutionPolicy Bypass -File release\publish-tree.ps1 [-Dest D:\Wiki\lwf-pinned-slots]
 #
-# 出すもの:  ソース 5 本・build.ps1、release\ の LICENSE / README.md / README.en.md / CHANGELOG.md・img\（原本 *.raw.mkv は除く）・
+# 出すもの:  ソース 3 本・build.ps1、release\ の LICENSE / README.md / README.en.md / CHANGELOG.md・img\（原本 *.raw.mkv は除く）・
 #            release.ps1・zip-README.txt・publish-tree.ps1・thunderstore\
 # 出さないもの:
 #   - README.md（開発用。設計の記録と手元のパスを含む）
@@ -27,8 +27,13 @@ function CopyTo($src, $rel) {
     Copy-Item $src -Destination $dst -Force
 }
 
-foreach ($f in @('PinnedSlotsMod.cs','SlotArranger.cs','SlotView.cs','SlotEdit.cs','SlotMouse.cs','build.ps1')) {
+foreach ($f in @('PinnedSlotsMod.cs','SlotView.cs','SlotMouse.cs','build.ps1')) {
     CopyTo (Join-Path $mod $f) $f
+}
+# 2.0 で消したファイル（公開 repo に残っていれば消す）
+foreach ($f in @('SlotArranger.cs','SlotEdit.cs','img\pin-toggle.webp')) {
+    $p = Join-Path $Dest $f
+    if (Test-Path $p) { Remove-Item $p -Force; Write-Host "消しました: $f" }
 }
 
 CopyTo (Join-Path $here 'LICENSE') 'LICENSE'

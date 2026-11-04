@@ -29,11 +29,9 @@ $here    = Split-Path -Parent $MyInvocation.MyCommand.Path
 $outDir  = Join-Path $here 'bin'
 $outDll  = Join-Path $outDir 'LwfPinnedSlots.dll'
 $sources = @(
-    (Join-Path $here 'PinnedSlotsMod.cs'),  # プラグイン本体（設定・Harmony の割り込み）
-    (Join-Path $here 'SlotArranger.cs'),    # 並べ直しの手順
-    (Join-Path $here 'SlotView.cs'),        # 席の見える化（絵・数字の上書き）
-    (Join-Path $here 'SlotEdit.cs'),        # 固定／解除・入れ替えの書き換え
-    (Join-Path $here 'SlotMouse.cs')        # 右クリック・ドラッグ＆ドロップ・固定の印
+    (Join-Path $here 'PinnedSlotsMod.cs'),  # プラグイン本体（設定・所持品欄への取り付け・1.x cfg の移行）
+    (Join-Path $here 'SlotView.cs'),        # 固定位置の見える化（絵・数字の上書き）と、順の入れ替え
+    (Join-Path $here 'SlotMouse.cs')        # ドラッグ＆ドロップ
 )
 
 foreach ($p in @($Csc, $Managed) + $sources) {

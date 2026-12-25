@@ -34,4 +34,4 @@
 
 設定は `BepInEx/config/kiyonakanata.lwfpinnedslots.cfg`。詳しくは [GitHub](https://github.com/KiyonakaNata/lwf-pinned-slots)。
 
-Lazy Witch's Factory **ver 0.31.1** で動作確認（0.31.0 以降）。非公式のMOD、公式のサポート対象外。
+Lazy Witch's Factory **ver 0.34.1** で動作確認（0.31.0 以降）。非公式のMOD、公式のサポート対象外。

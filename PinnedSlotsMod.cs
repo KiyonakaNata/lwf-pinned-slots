@@ -35,7 +35,7 @@ namespace LwfPinnedSlots
     {
         internal const string PluginGuid = "kiyonakanata.lwfpinnedslots";
         internal const string PluginName = "LWF Pinned Slots";
-        internal const string PluginVersion = "2.0.0";
+        internal const string PluginVersion = "2.0.1";
 
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> Enabled;

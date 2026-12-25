@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1 — 2026-12-25
+
+- Added support for Beelzebub (game v0.34)
+
 ## 2.0.0 — 2026-11-04
 
 - Rebuilt for game v0.31.0, which added its own hotbar sorting (Settings > General > Inventory Hotbar Sorting > Fixed Positions). The game now keeps the positions

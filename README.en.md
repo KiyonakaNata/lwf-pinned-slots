@@ -87,7 +87,7 @@ The slot order is a game setting, not in this file
 
 | | |
 |---|---|
-| Lazy Witch's Factory | Tested on **ver 0.31.1** (0.31.0 or later) |
+| Lazy Witch's Factory | Tested on **ver 0.34.1** (0.31.0 or later) |
 | BepInEx | Tested on **5.4.23.5** (any 5.4.x should work) |
 
 If a game update breaks this mod, that is the end of its life — remove it.

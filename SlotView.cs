@@ -22,8 +22,6 @@ namespace LwfPinnedSlots
     internal static class SlotView
     {
         private const string NoneId = "None";
-        // 未実装の支援者（ベルゼブブ）の触媒。本体の既定順に入っているが手に入らないので薄い絵も出さない
-        private const string CaretakerId = "Summon-Caretaker";
 
         private static readonly HashSet<CellComponents> _ghosted = new HashSet<CellComponents>();
         private static IDisposable _changed;
@@ -69,7 +67,7 @@ namespace LwfPinnedSlots
                     bool empty = count <= 0 || shown == NoneId;
                     string owner = (fixedMode && i < order.Length) ? order[i] : null;
 
-                    if (show && owner != null && empty && owner != CaretakerId)
+                    if (show && owner != null && empty)
                     {
                         Sprite sprite = ItemParamGetter.GetSprite(owner);
                         if (sprite != null) { cell.SetImageSprite(sprite); }

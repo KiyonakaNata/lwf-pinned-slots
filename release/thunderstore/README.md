@@ -28,4 +28,4 @@ Since 2.0 (game ver0.31 or later):
 
 Settings: `BepInEx/config/kiyonakanata.lwfpinnedslots.cfg`. Full documentation: [GitHub](https://github.com/KiyonakaNata/lwf-pinned-slots).
 
-Tested on Lazy Witch's Factory **ver 0.31.1** (0.31.0 or later). Unofficial mod, not supported by the developer.
+Tested on Lazy Witch's Factory **ver 0.34.1** (0.31.0 or later). Unofficial mod, not supported by the developer.

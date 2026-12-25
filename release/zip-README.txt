@@ -41,7 +41,7 @@ BepInEx/plugins/LwfPinnedSlots.dll を消す
 
 ────────────────────────────────
 
-Lazy Witch's Factory ver 0.31.1 / BepInEx 5.4.23.5 で確認
+Lazy Witch's Factory ver 0.34.1 / BepInEx 5.4.23.5 で確認
 非公式のMOD、公式のサポート対象外
 
 説明と画面は GitHub
@@ -79,7 +79,7 @@ Remove
 Delete BepInEx/plugins/LwfPinnedSlots.dll
 Delete BepInEx/config/kiyonakanata.lwfpinnedslots.cfg to drop the settings
 
-Tested with Lazy Witch's Factory ver 0.31.1 / BepInEx 5.4.23.5
+Tested with Lazy Witch's Factory ver 0.34.1 / BepInEx 5.4.23.5
 Unofficial mod, not supported by the developer
 
      https://github.com/KiyonakaNata/lwf-pinned-slots
